@@ -1,1 +1,1 @@
-{"name":"fadelab-demo","version":"1.0.0","private":true,"scripts":{"dev":"wrangler dev","deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4"}}
+{"name":"fadelab-demo","version":"1.0.0","private":true,"scripts":{"dev":"wrangler dev","deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4"},"dependencies":{"three":"^0.160.0"}}

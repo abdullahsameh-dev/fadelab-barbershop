@@ -1,6 +1,6 @@
 export const T = {
   en: {
-    brand: "Fade Lab", "nav.services": "Services", "nav.gallery": "Styles", "nav.reviews": "Reviews", "nav.faq": "FAQ", "nav.visit": "Visit", "nav.book": "Book now",
+    brand: "Fade Lab", "nav.services": "Services", "nav.gallery": "The work", "nav.reviews": "Reviews", "nav.faq": "FAQ", "nav.visit": "Visit", "nav.book": "Book now",
     "hero.eyebrow": "Barbershop · Cairo", "hero.title1": "Sharp cuts.", "hero.title2": "Clean lines.", "hero.title3": "Zero rush.",
     "hero.lead": "Precision fades, classic cuts and beard work by barbers who take their time. Book your chair online in under a minute.",
     "hero.cta": "Book a chair", "hero.cta2": "See services",
@@ -13,8 +13,10 @@ export const T = {
     "svc.combo": "Cut + beard", "svc.combo.d": "Our most popular pairing, done in one sitting.",
     "svc.kids": "Kids cut", "svc.kids.d": "Patient, quick and tidy. Under 12.",
     "svc.facial": "Face care", "svc.facial.d": "Deep clean, scrub and cooling mask.",
-    "gal.title": "Styles we do best", "gal.sub": "Ask your barber for any of these.",
-    "gal.1": "Skin fade", "gal.2": "Textured crop", "gal.3": "Pompadour", "gal.4": "Full beard", "gal.5": "Buzz cut", "gal.6": "Side part",
+    "gal.title": "The work", "gal.sub": "A few of the cuts that leave this chair every day.",
+    "gal.1": "Skin fade", "gal.2": "Beard sculpt", "gal.3": "Hot-towel shave", "gal.4": "Sharp line-up", "gal.5": "Fresh cut", "gal.6": "The finish",
+    "l.addr": "Address", "l.hours": "Hours", "l.wa": "WhatsApp", "st.kick": "How a visit goes", "st.1": "The cut", "st.1d": "Scissors for shape, clippers for the edges. We measure twice and cut once.", "st.2": "The fade", "st.2d": "Skin to length in one clean blend, checked from every angle.", "st.3": "The finish", "st.3d": "Razor line-up, hot towel and a little pomade. You walk out sharp.", "sh.kick": "The shelf", "sh.title": "Take the look home", "pr.pomade": "Matte pomade", "pr.pomade.d": "Strong hold, no shine, washes out clean.", "pr.razor": "Straight razor", "pr.razor.d": "The same blade we use for line-ups.", "pr.clip": "Pro clippers", "pr.clip.d": "Cordless, quiet, built for daily fades.", "pr.scis": "Barber scissors", "pr.scis.d": "Japanese steel, 6 inch, balanced.", "pr.oil": "Beard oil", "pr.oil.d": "Cedar and amber. Softens and tames.", "ring": "HOT TOWEL · SHARP LINES · ZERO RUSH · ", "ring2": "FADE LAB · SHOP · TAKE IT HOME · ", "instore": "In store",
+"next": "Next free chair", "today": "Today", "tomorrow": "Tomorrow", "nonext": "Book a time below", "badge": "OPEN DAILY · BOOK ONLINE · ", "band": "Quiet chairs. Sharp lines. No rush.", "est": "Est. 2016", "credit": "Photos: Pexels",
     "rev.title": "What clients say", "rev.note": "Sample reviews for this demo.",
     "rev.1": "Best fade I've had in years. Quiet shop, no waiting around.", "rev.2": "Booked online, walked in, done in 40 minutes. Exactly what I asked for.", "rev.3": "The hot towel finish makes it. My go-to every two weeks.",
     "book.title": "Book your chair", "book.sub": "Pick a service and a time. We confirm by phone.",
@@ -32,7 +34,7 @@ export const T = {
     cur: "EGP"
   },
   ar: {
-    brand: "فيد لاب", "nav.services": "الخدمات", "nav.gallery": "الستايلات", "nav.reviews": "الآراء", "nav.faq": "أسئلة", "nav.visit": "زورنا", "nav.book": "احجز الآن",
+    brand: "فيد لاب", "nav.services": "الخدمات", "nav.gallery": "شغلنا", "nav.reviews": "الآراء", "nav.faq": "أسئلة", "nav.visit": "زورنا", "nav.book": "احجز الآن",
     "hero.eyebrow": "صالون حلاقة · القاهرة", "hero.title1": "قصّة حادّة.", "hero.title2": "خطوط نظيفة.", "hero.title3": "من غير استعجال.",
     "hero.lead": "فيد دقيق وقصات كلاسيك وعناية بالدقن على إيد حلاقين بياخدوا وقتهم. احجز كرسيك أونلاين في أقل من دقيقة.",
     "hero.cta": "احجز كرسي", "hero.cta2": "شوف الخدمات",
@@ -45,8 +47,10 @@ export const T = {
     "svc.combo": "قصة + دقن", "svc.combo.d": "أكتر باكدج مطلوب، في جلسة واحدة.",
     "svc.kids": "قصة أطفال", "svc.kids.d": "بصبر وسرعة ونظافة. تحت 12 سنة.",
     "svc.facial": "عناية بالوجه", "svc.facial.d": "تنضيف عميق وسكراب وماسك منعش.",
-    "gal.title": "ستايلات بنجيدها", "gal.sub": "اطلب أي ستايل منهم من الحلاق.",
-    "gal.1": "سكين فيد", "gal.2": "كروب مفرود", "gal.3": "بومبادور", "gal.4": "دقن كاملة", "gal.5": "ماكينة صفر", "gal.6": "فرق جانبي",
+    "gal.title": "شغلنا", "gal.sub": "شوية من القصات اللي بتخرج من عندنا كل يوم.",
+    "gal.1": "فيد سكين", "gal.2": "تشكيل دقن", "gal.3": "حلاقة بفوطة سخنة", "gal.4": "تحديد خطوط", "gal.5": "قصة جديدة", "gal.6": "اللمسة الأخيرة",
+    "l.addr": "العنوان", "l.hours": "المواعيد", "l.wa": "واتساب", "st.kick": "الزيارة بتمشي إزاي", "st.1": "القصة", "st.1d": "مقص للشكل وماكينة للحواف. بنقيس مرتين وبنقص مرة.", "st.2": "الفيد", "st.2d": "من السكين للطول في تدرّج نضيف ومتراجع من كل زاوية.", "st.3": "اللمسة الأخيرة", "st.3d": "خطوط بالموس وفوطة سخنة وشوية بومادة. بتخرج شيك.", "sh.kick": "الرف", "sh.title": "خد الستايل معاك", "pr.pomade": "بومادة مات", "pr.pomade.d": "تثبيت قوي من غير لمعة وبتتغسل بسهولة.", "pr.razor": "موس حلاقة", "pr.razor.d": "نفس الموس اللي بنحدد بيه الخطوط.", "pr.clip": "ماكينة احترافية", "pr.clip.d": "لاسلكية وهادية ومتعملة للفيد اليومي.", "pr.scis": "مقص حلاقة", "pr.scis.d": "صلب ياباني 6 بوصة ومتوازن.", "pr.oil": "زيت دقن", "pr.oil.d": "أرز وعنبر. بينعّم وبيظبّط الدقن.", "ring": "فوطة سخنة · خطوط حادّة · من غير استعجال · ", "ring2": "فيد لاب · المتجر · خده معاك · ", "instore": "في الفرع",
+"next": "أقرب كرسي فاضي", "today": "النهارده", "tomorrow": "بكرة", "nonext": "احجز ميعاد من تحت", "badge": "مفتوح يومياً · احجز أونلاين · ", "band": "كراسي هادية. خطوط حادّة. من غير استعجال.", "est": "من 2016", "credit": "الصور: Pexels",
     "rev.title": "آراء العملاء", "rev.note": "آراء تجريبية لهذا الموقع.",
     "rev.1": "أحسن فيد عملته من سنين. المكان هادي ومفيش انتظار.", "rev.2": "حجزت أونلاين وجيت وخلصت في 40 دقيقة. بالظبط اللي طلبته.", "rev.3": "الفوطة السخنة بتفرق. بقيت بجيله كل أسبوعين.",
     "book.title": "احجز كرسيك", "book.sub": "اختار الخدمة والميعاد. بنأكد معاك بالتليفون.",

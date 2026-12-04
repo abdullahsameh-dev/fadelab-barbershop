@@ -1,7 +1,8 @@
 import { T } from "./i18n.js";
+import "./scenes.js";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const SERVICES = [["classic", "i-scissors", 150, 30], ["fade", "i-razor", 200, 45], ["beard", "i-beard", 120, 25], ["combo", "i-combo", 280, 60], ["kids", "i-kid", 120, 30], ["facial", "i-face", 180, 35]];
-const STYLES = [["gal.1", "linear-gradient(135deg,#2b2b36,#6b5b3a)", "i-razor"], ["gal.2", "linear-gradient(135deg,#1f3a4d,#4d8fa8)", "i-scissors"], ["gal.3", "linear-gradient(135deg,#4a1f2e,#b8576f)", "i-combo"], ["gal.4", "linear-gradient(135deg,#2e2a1f,#8a7a4a)", "i-beard"], ["gal.5", "linear-gradient(135deg,#1c1c1c,#5a5a5a)", "i-razor"], ["gal.6", "linear-gradient(135deg,#1f3d2b,#5fa57a)", "i-scissors"]];
+const STYLES = [["gal.1","g1"],["gal.2","g2"],["gal.3","g3"],["gal.4","g4"],["gal.5","g5"],["gal.6","g6"]];
 let lang; try { lang = localStorage.getItem("lang"); } catch {}
 if (lang !== "ar" && lang !== "en") lang = (navigator.language || "en").startsWith("ar") ? "ar" : "en";
 const t = (k, v = {}) => (T[lang][k] ?? T.en[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
@@ -12,12 +13,14 @@ function render() {
   $$("[data-i]").forEach((el) => (el.textContent = t(el.dataset.i)));
   $$("[data-i-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.iAria)));
   $("#lang").textContent = t("lang"); document.title = lang === "ar" ? "فيد لاب للحلاقة | احجز أونلاين (تجريبي)" : "Fade Lab Barbershop | Book online (demo)";
-  $("#svc-cards").innerHTML = SERVICES.map(([k, ic, p, d]) => `<article class="card reveal in"><svg><use href="#${ic}"/></svg><h3><span>${t("svc." + k)}</span><span class="price">${num(p)} ${t("cur")}</span></h3><p>${t("svc." + k + ".d")}</p><span class="dur">${num(d)} ${t("svc.min")}</span></article>`).join("");
-  $("#gallery").innerHTML = STYLES.map(([k, g, ic]) => `<div class="tile reveal in" style="--g:${g}"><svg><use href="#${ic}"/></svg><span>${t(k)}</span></div>`).join("");
+  $("#svc-cards").innerHTML = SERVICES.map(([k, ic, p, d]) => `<li class="row reveal in"><h3>${t("svc." + k)}</h3><p>${t("svc." + k + ".d")}</p><div class="pr">${num(p)} ${t("cur")}<small>${num(d)} ${t("svc.min")}</small></div></li>`).join("");
+  $("#gallery").innerHTML = STYLES.map(([k, im], i) => `<figure class="tile reveal in"><img src="img/${im}.jpg" alt="${t(k)}" loading="lazy" width="1300" height="866"><span>${t(k)}</span></figure>`).join("");
+  $("#badge-t").textContent = t("badge");
+  $("#marq").innerHTML = [0, 1].map(() => ["Fades", "Beard", "Hot towel", "Classic", "Line-ups", "Razor"].map((w, i) => `<span class="${i % 2 ? "f" : ""}">${lang === "ar" ? ["فيد", "دقن", "فوطة سخنة", "كلاسيك", "خطوط", "موس"][i] : w}</span><span class="f">✦</span>`).join("")).join("");
+  nextFree(); document.dispatchEvent(new Event("rendered"));
   const sel = $("#service"), cur = sel.value; sel.innerHTML = SERVICES.map(([k, , p]) => `<option value="${k}">${t("svc." + k)} (${num(p)} ${t("cur")})</option>`).join(""); if (cur) sel.value = cur;
   $$("[data-count]").forEach((el) => { if (el.dataset.done) el.textContent = fmt(el, +el.dataset.count); });
   if ($("#day").value) loadSlots(); else $("#slots").innerHTML = `<p class="hint">${t("f.pick")}</p>`;
-  $$(".card").forEach((c) => c.addEventListener("pointermove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); }));
 }
 const fmt = (el, v) => num((+el.dataset.dec ? v.toFixed(1) : Math.round(v).toLocaleString("en")) + (el.dataset.suffix || ""));
 
@@ -72,3 +75,27 @@ $("#form").onsubmit = async (e) => {
   } catch { bad("generic"); } finally { btn.disabled = false; }
 };
 render();
+
+// next free chair
+async function nextFree() {
+  const el = $("#next-v"); const now = new Date();
+  try {
+    for (let d = 0; d < 3; d++) {
+      const dt = new Date(+now + d * 864e5), ds = iso(dt);
+      const r = await (await fetch("/api/slots?date=" + ds)).json();
+      const f = r.slots.find((s) => s.free && !(d === 0 && +s.time.slice(0, 2) <= now.getHours()));
+      if (f) { el.textContent = (d === 0 ? t("today") : d === 1 ? t("tomorrow") : ds) + " · " + num(f.time); return; }
+    }
+    el.textContent = t("nonext");
+  } catch { el.textContent = t("nonext"); }
+}
+// parallax
+const par = $$("[data-par]"); let tick = false;
+addEventListener("scroll", () => { if (tick || matchMedia("(prefers-reduced-motion:reduce)").matches) return; tick = true; requestAnimationFrame(() => { par.forEach((el) => { const r = el.parentElement.getBoundingClientRect(); const off = (r.top + r.height / 2 - innerHeight / 2) * +el.dataset.par; el.style.translate = `0 ${off.toFixed(1)}px`; }); tick = false; }); }, { passive: true });
+// quotes
+let qi = 0; const qs = $$(".q"), dots = $$("#dots button");
+const show = (i) => { qi = i; qs.forEach((q, k) => q.classList.toggle("on", k === i)); dots.forEach((d, k) => d.classList.toggle("on", k === i)); };
+dots.forEach((d, k) => (d.onclick = () => { show(k); clearInterval(qt); }));
+let qt = setInterval(() => show((qi + 1) % qs.length), 6000);
+// magnetic button
+$$(".mag").forEach((b) => { b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .15}px,${(e.clientY - r.top - r.height / 2) * .25}px)`; }); b.addEventListener("pointerleave", () => (b.style.transform = "")); });

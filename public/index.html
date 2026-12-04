@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fade Lab Barbershop | Book online (demo)</title>
 <meta name="description" content="Demo barbershop website: bilingual English/Arabic, online booking with live availability, built with vanilla JS on Cloudflare Workers.">
-<meta name="theme-color" content="#0e0e10">
+<meta name="theme-color" content="#0b0a09">
 <meta property="og:title" content="Fade Lab Barbershop (demo)"><meta property="og:description" content="Sharp cuts, clean lines, zero rush. Book your chair online.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Playfair+Display:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -39,48 +39,94 @@
 
 <main id="top">
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="grid"></span></div>
-  <div class="hero-text reveal">
-    <p class="eyebrow" data-i="hero.eyebrow"></p>
-    <h1><span class="l1" data-i="hero.title1"></span><span class="l2" data-i="hero.title2"></span><span class="l3 gold" data-i="hero.title3"></span></h1>
+  <div class="hero-text">
+    <p class="eyebrow"><span data-i="hero.eyebrow"></span><i></i><span data-i="est"></span></p>
+    <h1><span class="ln"><span class="l1" data-i="hero.title1"></span></span><span class="ln"><span class="l2" data-i="hero.title2"></span></span><span class="ln"><span class="l3" data-i="hero.title3"></span></span></h1>
     <p class="lead" data-i="hero.lead"></p>
-    <div class="cta"><a class="btn" href="#book" data-i="hero.cta"></a><a class="btn ghost" href="#services" data-i="hero.cta2"></a></div>
+    <div class="cta"><a class="btn mag" href="#book" data-i="hero.cta"></a><a class="btn ghost" href="#services" data-i="hero.cta2"></a></div>
+    <div class="next" id="next"><span class="dot"></span><span><small data-i="next"></small><b id="next-v">…</b></span></div>
+  </div>
+  <div class="hero-art">
+    <div class="arch" data-par="0.06"><img src="img/hero.jpg" alt="Barbershop interior with checkered floor and leather chair" width="731" height="1300" fetchpriority="high"></div>
+    <figure class="mini" data-par="-0.05"><img src="img/g2.jpg" alt="Beard being trimmed" width="1300" height="866"></figure>
+    <div class="badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#c" id="badge-t" textLength="284" lengthAdjust="spacing"></textPath></text></svg><svg class="bi" viewBox="0 0 32 32"><use href="#i-scissors"/></svg></div>
+    <div class="rating"><b>4.9</b><span class="stars">★★★★★</span></div>
+  </div>
+  <a class="scroll" href="#services" aria-label="Scroll"><i></i></a>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="track" id="marq"></div></div>
+
+<section class="story" id="story">
+  <div class="story-pin">
+    <svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="rc" d="M200 200m-170 0a170 170 0 1 1 340 0a170 170 0 1 1-340 0"/></defs><text><textPath href="#rc" id="ring-t" textLength="1060" lengthAdjust="spacing"></textPath></text></svg>
+    <canvas id="pole" aria-hidden="true"></canvas>
+    <div class="story-txt">
+      <span class="kick" data-i="st.kick"></span>
+      <div class="steps" id="steps">
+        <div class="step on"><b>01</b><h2 data-i="st.1"></h2><p data-i="st.1d"></p></div>
+        <div class="step"><b>02</b><h2 data-i="st.2"></h2><p data-i="st.2d"></p></div>
+        <div class="step"><b>03</b><h2 data-i="st.3"></h2><p data-i="st.3d"></p></div>
+      </div>
+      <div class="prog"><i id="sprog"></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="section menu">
+  <div class="menu-l">
+    <div class="head reveal"><span class="kick">01</span><h2 data-i="svc.title"></h2><p data-i="svc.sub"></p></div>
+    <figure class="menu-img reveal"><img src="img/book.jpg" alt="Barber at work in a brick-walled shop" loading="lazy" width="868" height="1300"></figure>
+  </div>
+  <ol class="list" id="svc-cards"></ol>
+</section>
+
+<section class="shelf" id="shelf">
+  <div class="shelf-pin">
+    <svg class="ring2" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="rc2" d="M200 200m-175 0a175 175 0 1 1 350 0a175 175 0 1 1-350 0"/></defs><text><textPath href="#rc2" id="ring2-t" textLength="1050" lengthAdjust="spacing"></textPath></text></svg>
+    <div class="shelf-head"><span class="kick" data-i="sh.kick"></span><h2 data-i="sh.title"></h2></div>
+    <div class="wheel" id="wheel"></div>
+    <div class="shelf-info"><h3 id="sh-name"></h3><p id="sh-desc"></p><span class="chip2" id="sh-price"></span></div>
+    <div class="sdots" id="sdots"></div>
+  </div>
+</section>
+
+<section id="styles" class="section work">
+  <div class="head reveal"><span class="kick">02</span><h2 data-i="gal.title"></h2><p data-i="gal.sub"></p></div>
+  <div class="mosaic" id="gallery"></div>
+</section>
+
+<section class="band">
+  <img src="img/band.jpg" alt="" loading="lazy" data-par="0.12" width="1300" height="866">
+  <div class="band-in reveal">
+    <h2 data-i="band"></h2>
     <ul class="stats">
       <li><b data-count="9">0</b><span data-i="stat.1"></span></li>
       <li><b data-count="1200" data-suffix="+">0</b><span data-i="stat.2"></span></li>
       <li><b data-count="4.9" data-dec="1">0</b><span data-i="stat.3"></span></li>
     </ul>
   </div>
-  <div class="hero-art reveal" aria-hidden="true">
-    <div class="pole"><i></i></div>
-    <svg class="scis" viewBox="0 0 32 32" width="180" height="180"><use href="#i-scissors"/></svg>
+</section>
+
+<section id="reviews" class="section quotes">
+  <div class="head reveal"><span class="kick">03</span><h2 data-i="rev.title"></h2></div>
+  <div class="qwrap reveal">
+    <span class="qm" aria-hidden="true">“</span>
+    <div class="qs" id="qs">
+      <figure class="q on"><blockquote data-i="rev.1"></blockquote></figure>
+      <figure class="q"><blockquote data-i="rev.2"></blockquote></figure>
+      <figure class="q"><blockquote data-i="rev.3"></blockquote></figure>
+    </div>
+    <div class="stars">★★★★★</div>
+    <div class="dots" id="dots"><button aria-label="1" class="on"></button><button aria-label="2"></button><button aria-label="3"></button></div>
+    <p class="note" data-i="rev.note"></p>
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div class="track"><span data-i="tick"></span><span data-i="tick"></span><span data-i="tick"></span><span data-i="tick"></span></div></div>
-
-<section id="services" class="section">
-  <div class="head reveal"><h2 data-i="svc.title"></h2><p data-i="svc.sub"></p></div>
-  <div class="cards" id="svc-cards"></div>
-</section>
-
-<section id="styles" class="section alt">
-  <div class="head reveal"><h2 data-i="gal.title"></h2><p data-i="gal.sub"></p></div>
-  <div class="gallery" id="gallery"></div>
-</section>
-
-<section id="reviews" class="section">
-  <div class="head reveal"><h2 data-i="rev.title"></h2><p data-i="rev.note"></p></div>
-  <div class="reviews">
-    <figure class="review reveal"><div class="stars">★★★★★</div><blockquote data-i="rev.1"></blockquote></figure>
-    <figure class="review reveal"><div class="stars">★★★★★</div><blockquote data-i="rev.2"></blockquote></figure>
-    <figure class="review reveal"><div class="stars">★★★★★</div><blockquote data-i="rev.3"></blockquote></figure>
-  </div>
-</section>
-
-<section id="book" class="section alt">
+<section id="book" class="section book">
   <div class="split">
-    <div class="head reveal"><h2 data-i="book.title"></h2><p data-i="book.sub"></p><p class="demo" data-i="f.demo"></p></div>
+    <div class="head reveal"><span class="kick">04</span><h2 data-i="book.title"></h2><p data-i="book.sub"></p><p class="demo" data-i="f.demo"></p>
+      <p class="hours"><span data-i="visit.hours"></span><br><span data-i="visit.fri"></span></p></div>
     <form id="form" class="form reveal" novalidate>
       <label><span data-i="f.name"></span><input name="name" required autocomplete="name" maxlength="80"></label>
       <label><span data-i="f.phone"></span><input name="phone" required inputmode="tel" autocomplete="tel" maxlength="20"></label>
@@ -97,8 +143,8 @@
   </div>
 </section>
 
-<section id="faq" class="section">
-  <div class="head reveal"><h2 data-i="faq.title"></h2></div>
+<section id="faq" class="section faqs">
+  <div class="head reveal"><span class="kick">05</span><h2 data-i="faq.title"></h2></div>
   <div class="faq reveal">
     <details><summary data-i="faq.1"></summary><p data-i="faq.1a"></p></details>
     <details><summary data-i="faq.2"></summary><p data-i="faq.2a"></p></details>
@@ -107,17 +153,16 @@
   </div>
 </section>
 
-<section id="visit" class="section alt">
-  <div class="head reveal"><h2 data-i="visit.title"></h2></div>
+<section id="visit" class="section visit-s">
   <div class="visit reveal">
-    <div><h3>📍</h3><p data-i="visit.addr"></p></div>
-    <div><h3>🕙</h3><p><span data-i="visit.hours"></span><br><span data-i="visit.fri"></span></p></div>
-    <div><h3>💬</h3><p><a class="wa" href="https://wa.me/0000000000" target="_blank" rel="noopener" data-i="wa"></a></p></div>
+    <div><small data-i="l.addr"></small><p data-i="visit.addr"></p></div>
+    <div><small data-i="l.hours"></small><p><span data-i="visit.hours"></span><br><span data-i="visit.fri"></span></p></div>
+    <div><small data-i="l.wa"></small><p><a class="wa" href="https://wa.me/0000000000" target="_blank" rel="noopener" data-i="wa"></a></p></div>
   </div>
 </section>
 </main>
 
-<footer><p data-i="foot"></p><a href="admin.html" class="adm">Admin</a></footer>
+<footer><div class="big" aria-hidden="true">FADE LAB</div><p><span data-i="foot"></span> · <span data-i="credit"></span></p><a href="admin.html" class="adm">Admin</a></footer>
 <a class="wa-float" href="https://wa.me/0000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/><path d="M9 10c0 3 2 5 5 5l1.5-1.5-2-1-1 .8c-1-.4-1.800-1.200-2.200-2.200l.8-1-1-2z"/></svg></a>
 <button id="totop" class="totop" aria-label="Back to top">↑</button>
 <script type="module" src="app.js"></script>
